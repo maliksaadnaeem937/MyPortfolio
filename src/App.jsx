@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useState, useLayoutEffect} from 'react'
 import {ArrowUpRight,ArrowDown,ArrowUp, Github, Linkedin, Download, MapPin, GitPullRequest, ScanBarcode, BookOpen, Check, Search, Mountain, Trees, Sun, Mail} from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
@@ -44,6 +44,9 @@ function Contact(){
  <nav><a href={git}><Github/> GitHub</a><a href={linked}><Linkedin/> LinkedIn</a><a href="#top">Back to top <ArrowUp/></a></nav></div></footer>
 }
 export default function App(){
+ useLayoutEffect(()=>{
+   document.getElementById(window.location.hash.slice(1))?.scrollIntoView({behavior:"instant"})
+ },[])
  return <><div className="wrap" id="top"><header><a className="logo" href="#top">saad<span>.</span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact <ArrowUpRight/></a></nav></header>
  <main><section className="hero"><div><div className="label"><i/> Open to opportunities</div>
  <h1>Malik Saad<br/>Naeem<span>.</span></h1>
@@ -57,3 +60,4 @@ export default function App(){
  <div>{[['May – July 2026','Seeq Studio','Software Engineering Intern','Integrated language models with Python services and built Django features.'],['July – August 2025','Texinity Technologies','Web Development Intern','Built employee management features with React, Node.js and MongoDB. Received the Best Intern certificate.'],['2023 – 2026','Institute of Space Technology','BS Computer Science','']].map(([date,name,role,desc])=><div className="job" key={name}><small>{date}</small><h3>{name}</h3>{role}<p>{desc}</p></div>)}</div></section>
  </main></div><Contact/></>
 }
+

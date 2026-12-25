@@ -69,3 +69,13 @@ footer nav{flex-wrap:wrap}footer a{font-size:14px}
 .actions{gap:20px}.btn{padding:13px 17px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+article,.art,.hero>div,#about>div,form>*{min-width:0}
+.art{width:100%}
+.links{flex-wrap:wrap}
+footer a{overflow-wrap:anywhere}
+@media(max-width:760px){
+  nav a,.links a,.actions a{min-height:44px}
+  .links{gap:8px 18px}
+  .links a{font-size:15px;gap:5px}
+  header{padding:10px 0}
+}
